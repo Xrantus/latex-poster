@@ -1,0 +1,124 @@
+--- Page 1 ---
+How to Make a Poster 
+Presentation
+CENG416 Seminar
+                       Işıl Öz 
+12.05.2026
+--- Page 2 ---
+What is a Research Poster?
+A summary of research/work
+A visual display
+Widely used in the academic community 
+A way to share ideas and generate discussion
+
+--- Page 3 ---
+Why Present a Research Poster?
+Great experience for first time presenters
+Experience presenting your work in a formal setting
+Standard format used at many professional meetings
+Get feedback from peers, faculty, and other experts
+Share ideas and learn from others
+Network in your area of study
+--- Page 4 ---
+Goals of a Research Poster
+- Summarize every part of your work and your entire thesis to get an AA
++ Teach as many people as possible something you learned and a key result in 
+your research
+--- Page 5 ---
+Poster Design
+Meet the guidelines for the specific event
+Match the audience knowledge base and interests
+Focus your message – what is the one thing you want people to remember?
+Convey your message visually
+Be readable from about 1 - 2 meters away
+Be clearly organized
+--- Page 6 ---
+Software
+Microsoft PowerPoint
+Latex
+Adobe Illustrator, Photoshop
+
+--- Page 7 ---
+Fonts
+Use large text (your text should be at least 18-24 pt; headings 30-60 pt; title 
+>72pt.)
+Do not use more than 2-3 font styles total
+Use fonts that are easy to read (such as Times New Roman, Garamond, and 
+Arial)
+--- Page 8 ---
+Text
+Avoid jagged edges: left-justify text within text boxes or fully justify blocks of text
+Avoid too much text (no more than 800 words max) and undefined technical 
+jargon (depending upon your potential audience)
+Organize and align your content with columns, sections, headings, and blocks of 
+text
+
+--- Page 9 ---
+Layout/Graphics
+White space is important to increase visual appeal and readability (this is the 
+“empty” space between sections, columns, headings, blocks of text, and graphics)
+Selectively incorporate charts, graphs, photographs, key quotations from primary 
+sources, maps, and other graphics that support the theme of your poster. It is best 
+to avoid using tables of data
+Avoid fuzzy images; make sure all graphics are high-resolution (at least 300ppi) 
+and easily visible
+--- Page 10 ---
+Content
+What is the most important/interesting/surprising finding from your research 
+project?
+How can you visually share your research with attendees? Should you use charts, 
+graphs, photos, images?
+What kind of information can you convey during your talk that will complement 
+your poster?
+--- Page 11 ---
+Content
+Title (Use Big font, 10 words or less if possible) and Authors
+Abstract/Summary
+Background/Literature Review
+Research Questions/Description of the Work
+Materials, Approach, Process, or Methods
+Results 
+Acknowledgements and References
+--- Page 12 ---
+Poster Presentation Examples
+
+--- Page 13 ---
+Poster Presentation Examples
+
+--- Page 14 ---
+Poster Presentation Examples
+
+--- Page 15 ---
+Poster Presentation Examples
+
+--- Page 16 ---
+CENG416 Poster Tips
+Poster size: A0 vertical
+Poster templates: Examples to be given
+Poster printing: In campus or any other print centers
+June 16 in our department
+Multiple stands in open spaces
+Timing and further details to be announced
+--- Page 17 ---
+How to Present Poster?
+Put your posters on provided boards; hardware demos or laptops may sit nearby
+Stand by the poster display while other participants can come and view the 
+presentation and interact with the team
+30‑second talk to anyone who stops
+2‑3 minute walkthrough, pointing to visuals, answering questions
+--- Page 18 ---
+How to Present Poster?
+Prepare and practice for common open-ended questions
+Tell me about your research
+How does this relate to the field?
+How will this research impact your future research?
+Be enthusiastic about your work
+Practice projecting your voice (Have water)
+Dress so you feel confident
+--- Page 19 ---
+References
+https://www.youtube.com/watch?v=WCKhmKeAXY0
+https://www.youtube.com/watch?v=kD_zCBT3GUk
+https://onurferhat.com/ismailari.com/blog/akademik-poster-hazirlama-2/index.html
+https://ur.umbc.edu/poster-presentation-examples/
+

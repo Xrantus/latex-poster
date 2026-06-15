@@ -1,0 +1,236 @@
+\documentclass[a0,portrait]{a0poster}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{multicol}
+\usepackage[svgnames]{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{sectsty}
+\usepackage{caption}
+\usepackage{ifthen}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\graphicspath{{figures/}}
+\columnsep=70pt
+\columnseprule=1.5pt
+\renewcommand{\columnseprulecolor}{\color{LightGray}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.25em}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.1em,topsep=0.1em}
+\setlist[enumerate]{leftmargin=1.2em,itemsep=0.1em,topsep=0.1em}
+\captionsetup{font=large,labelfont=bf}
+
+\sectionfont{\color{RoyalBlue}\LARGE\bfseries}
+
+\newcommand{\posterfig}[3]{%
+\begin{center}
+\IfFileExists{figures/#1}{%
+\includegraphics[width=#2,height=#3,keepaspectratio]{#1}%
+}{%
+\fbox{\begin{minipage}[c][#3][c]{#2}\centering\Large Missing figure\end{minipage}}%
+}
+\end{center}}
+
+\setlength{\fboxsep}{14pt}
+\setlength{\fboxrule}{2pt}
+\newcommand{\highlightbox}[1]{%
+\vspace{0.15cm}
+\noindent\fcolorbox{LightSteelBlue}{AliceBlue}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small #1}}
+\vspace{0.15cm}}
+
+\begin{document}
+
+%==================== HEADER ====================
+\begin{minipage}[c]{0.12\linewidth}
+\posterfig{iyte_logo.png}{0.95\linewidth}{5.5cm}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.86\linewidth}
+\centering
+\vspace{0.2cm}
+{\fontsize{75}{92}\selectfont\color{RoyalBlue}\textbf{ROBUST FACE RECOGNITION FOR SURVEILLANCE CAMERAS}}\\[0.5cm]
+{\huge\color{DarkSlateGray}Edge-Based Real-Time Facial Recognition System on Raspberry Pi 5}\\[0.5cm]
+{\LARGE\textbf{Buket Yavuz \quad Ahmet Kerem Şaylı \quad Nedret Çiftçi}}\\[0.25cm]
+{\Large Advisor: Dr. Altuğ Yiğit \quad|\quad Department of Computer Engineering, İzmir Institute of Technology, June 2026}
+\end{minipage}
+
+\vspace{0.6cm}
+\hrule height 3pt
+\vspace{0.8cm}
+
+%==================== CONTENT ====================
+\begin{multicols}{2}
+\color{Black}
+\small
+
+\section*{Problem \& Aim}
+Traditional access systems (keys, RFID, PINs) suffer from lost, shared, or duplicated credentials. Cloud-based face recognition offers rapid deployment but introduces internet dependency, network latency, and critical biometric privacy concerns.
+
+\highlightbox{\textbf{Project Goal:} Develop a fully local, contactless, and offline-capable facial recognition system for facility access control and real-time surveillance.}
+
+\textbf{Main Contributions:}
+\begin{itemize}
+    \item \textbf{Edge Execution}: Runs entirely on resource-constrained \textbf{Raspberry Pi 5} CPU.
+    \item \textbf{Privacy by Design}: Biometric data remains within the local infrastructure.
+    \item \textbf{Optimal Pipeline}: YOLO11n face detection + buffalo\_s embedding generation.
+    \item \textbf{Data Governance}: Automated Face Image Quality Assessment (FIQA) filtering.
+\end{itemize}
+
+\section*{System Architecture}
+The Secure Face architecture balances local responsiveness with administrative control:
+\begin{itemize}
+    \item \textbf{Edge Node}: Performs proximity sensing (HC-SR04), camera stream activation, real-time face detection, embedding extraction, and local matching.
+    \item \textbf{Backend Server (Spring Boot)}: Manages user profiles, access logs, whitelist/blacklist policies, and SQL storage.
+    \item \textbf{Admin Interface}: Mobile dashboard with real-time security alerts.
+\end{itemize}
+
+\posterfig{system_flowchart.png}{0.98\linewidth}{15.0cm}
+\captionof{figure}{Secure Face system flowchart.}
+
+\section*{Methodology \& Pipeline}
+\begin{itemize}
+    \item \textbf{Proximity Sensing}: Ultrasonic sensor triggers camera activation on approach ($<1$\,m).
+    \item \textbf{Face Localization}: YOLO11n isolates facial bounding box regions.
+    \item \textbf{Embedding}: buffalo\_s generates a 512-dimensional vector.
+    \item \textbf{Matching}: Cosine similarity comparison against local templates.
+    \item \textbf{Reporting}: Access decisions are logged and broadcast via WebSockets.
+\end{itemize}
+
+\section*{YOLO11n Face Detection}
+We trained a YOLO11n detector on a filtered WIDERFace dataset (11,741 images) and quantized it to ONNX INT8 format to optimize edge execution speed.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model Format} & \textbf{Precision} & \textbf{Recall} & \textbf{Inference Time} & \textbf{Model Size} \\
+\midrule
+YOLO11n FP32 & 0.9710 & 0.8868 & 3.23\,ms & 5.20\,MB \\
+\textbf{YOLO11n INT8 (Selected)} & \textbf{0.9712} & \textbf{0.8858} & \textbf{3.87\,ms} & \textbf{2.87\,MB} \\
+\bottomrule
+\end{tabular}
+\captionof{table}{YOLO11n FP32 and INT8 face detection performance.}
+\end{center}
+
+\highlightbox{INT8 format was selected because it reduces model size by \textbf{44.8\%} with negligible accuracy loss, maintaining high-speed real-time execution on edge CPU.}
+
+\posterfig{pipeline_output.png}{0.98\linewidth}{11.0cm}
+\captionof{figure}{Real-time face detection bounding box output.}
+
+
+
+\columnbreak
+\section*{Edge Resolution Trade-off}
+The input image resolution significantly impacts the throughput and recognition rates on the Raspberry Pi 5. We conducted a resolution sweep using the YOLO11n + buffalo\_s pipeline:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{15pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Input Resolution} & \textbf{Throughput (FPS)} & \textbf{Latency (ms)} & \textbf{True Acceptance Rate (TAR)} \\
+\midrule
+160\(\times\)160 & 5.5 & 182.2 & 0.00\% \\
+320\(\times\)320 & 4.5 & 219.7 & 11.62\% \\
+\textbf{480\(\times\)480 (Selected)} & \textbf{4.1} & \textbf{246.0} & \textbf{17.26\%} \\
+640\(\times\)640 & 4.0 & 249.7 & 15.84\% \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Raspberry Pi 5 performance across input resolutions.}
+\end{center}
+
+\highlightbox{\textbf{Optimal Operating Point:} \textbf{480\(\times\)480} resolution was selected. It achieved the highest True Acceptance Rate (TAR) with a stable latency of 246.0\,ms.}
+
+\section*{Embedding Model Benchmarking}
+We evaluated three InsightFace model packs (at a fixed 0.50 similarity threshold) to select the optimal edge recognition engine:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Model Architecture} & \textbf{Throughput (FPS)} & \textbf{Latency (ms)} & \textbf{TAR} & \textbf{FAR} \\
+\midrule
+\textbf{buffalo\_s (Selected)} & \textbf{33.3} & \textbf{30.04} & \textbf{81.59\%} & \textbf{0.00\%} \\
+buffalo\_l & 13.1 & 76.45 & 93.14\% & 0.00\% \\
+antelopev2 & 9.5 & 104.92 & 95.40\% & 0.00\% \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Comparison of face embedding models.}
+\end{center}
+
+\highlightbox{\textbf{Model Selection Choice:} \textbf{buffalo\_s} was chosen because it provides a massive throughput advantage (33.3 FPS) and minimal extraction extraction latency (30.04\,ms) required for real-time responsiveness.}
+
+\section*{Similarity Metric Optimization}
+We evaluated biometric comparison metrics using Area Under Curve (AUC), Equal Error Rate (EER), and Fisher Discriminant Ratio (FDR):
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Similarity Metric} & \textbf{AUC} & \textbf{EER} & \textbf{Fisher Discriminant Ratio (FDR)} \\
+\midrule
+\textbf{Cosine Similarity (Selected)} & \textbf{0.9999} & \textbf{0.0047} & \textbf{32.750} \\
+Euclidean Distance (L2) & 0.9999 & 0.0047 & 26.261 \\
+Pearson Correlation & 0.9999 & 0.0047 & 32.752 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Similarity comparison metrics.}
+\end{center}
+
+\highlightbox{\textbf{Security-Oriented Threshold Selection:} While EER occurs at 0.30, the system enforces a strict threshold of \textbf{0.50} to prioritize security, achieving \textbf{0.00\% FAR} in tests.}
+
+\posterfig{results_summary.png}{0.98\linewidth}{11.0cm}
+\captionof{figure}{Performance trade-off sweep of resolution and models.}
+
+\section*{Alignment with UN SDGs}
+Our edge-based system directly aligns with key United Nations Sustainable Development Goals by promoting hygiene, technology accessibility, and strict data privacy:
+
+\begin{center}
+\begin{minipage}[t]{0.31\linewidth}
+  \centering
+  \includegraphics[width=0.85\linewidth]{sdg3.png}\\[0.2cm]
+  {\small\textbf{SDG 3: Good Health}\\[0.1cm] Contactless entry supports facility hygiene.}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\linewidth}
+  \centering
+  \includegraphics[width=0.85\linewidth]{sdg10.png}\\[0.2cm]
+  {\small\textbf{SDG 10: Reduced Inequalities}\\[0.1cm] Low-cost hardware democratizes tech access.}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\linewidth}
+  \centering
+  \includegraphics[width=0.85\linewidth]{sdg16.png}\\[0.2cm]
+  {\small\textbf{SDG 16: Peace \& Justice}\\[0.1cm] Local processing ensures biometric privacy.}
+\end{minipage}
+\end{center}
+
+\section*{Conclusion \& Future Work}
+The Secure Face prototype successfully demonstrates that a privacy-preserving, low-latency, and offline-resilient facial recognition system can be implemented on cost-effective edge hardware like the Raspberry Pi 5.
+
+\textbf{Future Work Directions:}
+\begin{itemize}
+    \item \textbf{Liveness Detection}: Texture analysis to prevent spoofing.
+    \item \textbf{NPU Acceleration}: Compiling models for edge hardware accelerators.
+    \item \textbf{Multi-Node Synchronization}: Syncing distributed edge nodes.
+\end{itemize}
+
+\section*{References \& Acknowledgments}
+\footnotesize
+[1] F. Schroff et al., ``FaceNet,'' \textit{CVPR 2015}.\quad
+[2] J. Deng et al., ``ArcFace,'' \textit{CVPR 2019}.\quad
+[3] S. Yang et al., ``WIDER FACE,'' \textit{CVPR 2016}.\quad
+[4] InsightFace Model Zoo (buffalo\_s, antelopev2).\\[0.15cm]
+Department of Computer Engineering, Izmir Institute of Technology.
+
+\end{multicols}
+\end{document}
